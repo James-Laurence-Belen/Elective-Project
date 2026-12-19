@@ -415,7 +415,7 @@ export default function EventDetailPage({
                     Loading Image...
                   </div>
                   <div className="text-brown text-sm">
-                    Getting image from Google Places.
+                    Getting the picture.
                   </div>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export default function EventDetailPage({
                     No Image Found
                   </div>
                   <div className="text-brown text-sm">
-                    No Google Places photo is available for this address.
+                    No picture is available for this address.
                   </div>
                 </div>
               </div>

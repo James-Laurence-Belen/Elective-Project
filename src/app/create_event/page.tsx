@@ -67,15 +67,15 @@ export default function AddEventPage() {
       }
     }
 
+    if (window.google?.maps?.places) {
+      initializeGoogleServices()
+      return
+    }
+
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 
     if (!apiKey) {
       console.warn('Missing NEXT_PUBLIC_GOOGLE_MAPS_API_KEY')
-      return
-    }
-
-    if (window.google?.maps?.places) {
-      initializeGoogleServices()
       return
     }
 
@@ -440,7 +440,7 @@ export default function AddEventPage() {
               </h2>
 
               <p className="text-brown text-[12px] mb-3">
-                Click anywhere on the map to drop a pin.
+                Choose a place below.
               </p>
 
               <div

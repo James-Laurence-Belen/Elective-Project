@@ -263,7 +263,7 @@ graph LR
 ### Prerequisites
 - Node.js 18+
 - PostgreSQL database
-- Google Maps API key (optional, for location features)
+- Google Maps API key (optional). By default the site uses built-in places (`src/lib/builtinPlaces.ts`) and never calls Google Maps. To use Google Maps, set `NEXT_PUBLIC_USE_GOOGLE_MAPS=true` and `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
 
 ### Installation
 
