@@ -118,26 +118,33 @@ async function loadGoogleMaps(): Promise<void> {
   }
 
   await new Promise<void>((resolve, reject) => {
+    // The script's load event can fire before the Maps classes exist,
+    // so wait for the class itself (up to 10 seconds).
+    const waitUntilReady = (attempts = 0) => {
+      if (window.google?.maps?.Geocoder) {
+        resolve()
+      } else if (attempts >= 50) {
+        reject(new Error('Google Maps took too long to load'))
+      } else {
+        setTimeout(() => waitUntilReady(attempts + 1), 200)
+      }
+    }
+
     const existingScript = document.getElementById(
       GOOGLE_MAPS_SCRIPT_ID,
     ) as HTMLScriptElement | null
 
     if (existingScript) {
-      existingScript.addEventListener('load', () => resolve(), { once: true })
-      existingScript.addEventListener(
-        'error',
-        () => reject(new Error('Failed to load Google Maps')),
-        { once: true },
-      )
+      waitUntilReady()
       return
     }
 
     const script = document.createElement('script')
     script.id = GOOGLE_MAPS_SCRIPT_ID
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&loading=async`
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`
     script.async = true
     script.defer = true
-    script.onload = () => resolve()
+    script.onload = () => waitUntilReady()
     script.onerror = () => reject(new Error('Failed to load Google Maps'))
     document.head.appendChild(script)
   })
